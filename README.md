@@ -1,55 +1,56 @@
-# Hospital Magnegment System
+# Hospital Management
 
-The Movie App is a web application built with Node.js, Express.js, EJS, and MongoDB. It allows users to list movies, add new movies, edit existing movies, delete movies, and log every request to a log file using middleware.
+[![Tests](https://github.com/mohamedmodar/hospital_mangmnet/actions/workflows/test.yml/badge.svg)](https://github.com/mohamedmodar/hospital_mangmnet/actions/workflows/test.yml)
 
-## Table of Contents
+A server-rendered app for admitting patients, assigning them a doctor, nurse and room, and seeing which beds are free.
 
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Project Structure](#project-structure)
-- [Routes](#routes)
-- [Database](#Database)
+![Dashboard with rooms, beds in use, doctors and nurses](docs/dashboard.png)
 
-### Prerequisites
+<details>
+<summary>See the patients page</summary>
 
-Before you can run the Movie App, make sure you have the following prerequisites installed on your system:
+![Patients table with search, edit and delete](docs/patients.png)
 
-- [Node.js](https://nodejs.org/)
-- [MongoDB](https://www.mongodb.com/)
+</details>
 
-### Installation
+**Stack:** Node.js, Express 5, PostgreSQL, EJS, Zod, Docker.
 
-1. Clone the repository:
+## What it does
 
-   ```bash
-   git clone https://github.com/mohamedmodar/hospital_mangment
-   ```
-2. Create a `.env` file in the project root and set the following environment variables:
+- Admit, edit, search and delete patients.
+- Show beds in use per room and patients per doctor.
+- Refuse a full room, even when two people take the last bed at the same moment. The room row is locked while a patient is saved.
 
-   ```
-   PORT=4000
- 
-  
-3. Start the application:
+## Run it
 
-   ```bash
-   npm start
-   ```
+With Docker:
 
-   The Movie App will be accessible at `http://localhost:4000` by default.
-### Project Structure
+```bash
+docker compose up --build    # http://localhost:4000, with sample data
+```
 
-The Hospital Mangement project structure is organized as follows:
+Without Docker, you need Node.js 20 or newer and PostgreSQL:
 
-- `routes/` - Defines the application's routes and controllers.
-- `package.json` - Defines project dependencies and scripts.
-- `app.js` - The main entry point of the application.
+```bash
+cp .env.example .env         # point DATABASE_URL at your database
+npm install
+npm run db:setup             # creates the tables; erases existing ones
+npm run dev
+```
 
-### Database
-this is th ERD 
-![erd](https://github.com/mohamedmodar/hospital_mangmnet/assets/120323472/d21ac62e-0f4b-4972-b159-c70d30a48ad5)
-this is the schema
-![schema](https://github.com/mohamedmodar/hospital_mangmnet/assets/120323472/974ba29a-1eda-40ac-bee2-accd2d597360)
+The tests erase and rebuild their tables, so they use a database of their own, `hospital_test`. Create it, then run `npm test`.
 
+## Data model
 
+```mermaid
+erDiagram
+  DOCTOR ||--o{ PATIENT : treats
+  NURSE |o--o{ PATIENT : "looks after"
+  ROOM |o--o{ PATIENT : holds
+```
 
+The tables are in [`db/schema.sql`](db/schema.sql). A doctor or room with patients cannot be deleted.
+
+## Not done yet
+
+There is no sign-in, so keep it on your own machine and do not enter real patient data. All names in the sample data are invented.

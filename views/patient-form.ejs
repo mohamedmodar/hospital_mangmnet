@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+<% if (errors.length) { %>
+  <ul class="errors" role="alert"><% errors.forEach((error) => { %><li><%= error %></li><% }) %></ul>
+<% } %>
+<% const is = (a, b) => String(a ?? '') === String(b) ? 'selected' : ''; %>
+<form class="card" action="<%= action %>" method="post">
+  <label>Name <input name="name" value="<%= patient.name ?? '' %>" maxlength="100" required></label>
+  <label>Address <input name="address" value="<%= patient.address ?? '' %>" maxlength="200"></label>
+  <label>Disease <input name="disease" value="<%= patient.disease ?? '' %>" maxlength="200" required></label>
+  <label>Treatment details <textarea name="treatment_details" rows="3" maxlength="1000"><%= patient.treatment_details ?? '' %></textarea></label>
+  <label>Doctor
+    <select name="doctor_id" required>
+      <option value="">Choose a doctor</option>
+      <% doctors.forEach((d) => { %><option value="<%= d.id %>" <%= is(patient.doctor_id, d.id) %>><%= d.name %>, <%= d.specialization %></option><% }) %>
+    </select>
+  </label>
+  <label>Nurse
+    <select name="nurse_id">
+      <option value="">Unassigned</option>
+      <% nurses.forEach((n) => { %><option value="<%= n.id %>" <%= is(patient.nurse_id, n.id) %>><%= n.name %></option><% }) %>
+    </select>
+  </label>
+  <label>Room
+    <select name="room_number">
+      <option value="">Unassigned</option>
+      <% rooms.forEach((r) => { %><option value="<%= r.number %>" <%= is(patient.room_number, r.number) %>><%= r.number %>, <%= r.type %> (<%= r.occupied %>/<%= r.capacity %>)</option><% }) %>
+    </select>
+  </label>
+  <button type="submit">Save</button>
+</form>
+<%- include('partials/footer') %>

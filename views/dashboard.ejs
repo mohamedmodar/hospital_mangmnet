@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+<% const beds = rooms.reduce((sum, r) => sum + r.capacity, 0); const used = rooms.reduce((sum, r) => sum + r.occupied, 0); %>
+<p class="lead"><%= used %> of <%= beds %> beds in use.</p>
+
+<h2>Rooms</h2>
+<div class="table"><table>
+  <thead><tr><th>Room</th><th>Type</th><th>Beds in use</th></tr></thead>
+  <tbody>
+    <% rooms.forEach((room) => { %>
+      <tr>
+        <td><%= room.number %></td>
+        <td><%= room.type %></td>
+        <td><span class="tag <%= room.occupied >= room.capacity ? 'full' : 'free' %>"><%= room.occupied %> / <%= room.capacity %></span></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table></div>
+
+<h2>Doctors</h2>
+<div class="table"><table>
+  <thead><tr><th>Name</th><th>Specialization</th><th>Patients</th></tr></thead>
+  <tbody>
+    <% doctors.forEach((doctor) => { %>
+      <tr><td><%= doctor.name %></td><td><%= doctor.specialization %></td><td><%= doctor.patients %></td></tr>
+    <% }) %>
+  </tbody>
+</table></div>
+
+<h2>Nurses</h2>
+<div class="table"><table>
+  <thead><tr><th>Name</th><th>Shift</th></tr></thead>
+  <tbody>
+    <% nurses.forEach((nurse) => { %>
+      <tr><td><%= nurse.name %></td><td><%= nurse.shift_details %></td></tr>
+    <% }) %>
+  </tbody>
+</table></div>
+<%- include('partials/footer') %>

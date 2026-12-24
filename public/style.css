@@ -1,0 +1,29 @@
+:root { --ink: #16302b; --muted: #55706a; --line: #d5e0dc; --page: #f5f8f7; --accent: #0b6b57; --bad: #a3262a; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--page); }
+a { color: var(--accent); }
+.bar { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: #fff; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; text-decoration: none; color: var(--ink); }
+.bar nav { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+main { max-width: 70rem; margin: 0 auto; padding: 1.5rem; }
+h1 { font-size: 1.75rem; margin: 0.5rem 0; }
+h2 { font-size: 1.125rem; margin: 2rem 0 0.5rem; }
+.lead { color: var(--muted); }
+.table { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.65rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 0.875rem; color: var(--muted); }
+.tag { padding: 0.1rem 0.6rem; border-radius: 99px; font-size: 0.875rem; white-space: nowrap; }
+.free { background: #dcefe8; color: #0a5646; }
+.full { background: #f8dedd; color: var(--bad); }
+.actions { display: flex; gap: 0.75rem; }
+button, .button { font: inherit; padding: 0.5rem 1rem; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; }
+.link { padding: 0; background: none; color: var(--bad); text-decoration: underline; }
+.search { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 1rem 0; }
+input, select, textarea { font: inherit; padding: 0.5rem 0.65rem; border: 1px solid #9db3ac; border-radius: 6px; background: #fff; color: inherit; }
+.card { display: grid; gap: 1rem; max-width: 34rem; }
+.card label { display: grid; gap: 0.25rem; font-weight: 600; }
+.card button { justify-self: start; }
+.errors { color: var(--bad); padding-left: 1.25rem; }
+:focus-visible { outline: 3px solid #e0a02b; outline-offset: 2px; }
